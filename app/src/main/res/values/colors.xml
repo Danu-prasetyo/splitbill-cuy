@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Warna brand Split Bill Cuy -->
+    <color name="brand_primary">#FF00796B</color>
+    <color name="brand_primary_dark">#FF004D40</color>
+    <color name="brand_secondary">#FFFFB300</color>
+    <color name="brand_secondary_dark">#FFFF8F00</color>
+
+    <!-- Warna pendukung -->
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="white_muted">#B3FFFFFF</color>
+    <color name="text_muted">#FF757575</color>
+    <color name="money_green">#FF2E7D32</color>
+    <color name="delete_red">#FFD32F2F</color>
+    <color name="divider">#1F000000</color>
+    <color name="ic_launcher_background">#FF00796B</color>
+</resources>

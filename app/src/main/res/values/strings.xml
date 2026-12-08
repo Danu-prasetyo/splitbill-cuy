@@ -1,0 +1,99 @@
+<resources>
+    <!-- Umum -->
+    <string name="app_name">Split Bill Cuy</string>
+    <string name="format_rupiah">Rp %1$s</string>
+    <string name="format_rekening">%1$s - %2$s</string>
+
+    <!-- MainActivity -->
+    <string name="fab_tambah_desc">Hitung patungan baru</string>
+    <string name="menu_cara_hitung">Cara Hitung Patungan</string>
+    <string name="menu_hubungi_bendahara">Hubungi Bendahara</string>
+    <string name="dialog_cara_hitung_title">Cara Hitung Patungan</string>
+    <string name="dialog_cara_hitung_message">Cara hitungnya gini, Cuy:\n\n1. Subtotal bill ditambah biaya parkir (default Rp 2.000, bisa diubah sesuai kenyataan).\n2. Total akhir dibagi rata ke semua yang ikut patungan.\n3. Kalau opsi bulatkan aktif, nominal per orang dibulatkan ke atas ke ribuan terdekat biar gampang transfer.\n4. Semua setoran ditransfer ke rekening bank yang diisi di form.\n\nContoh: subtotal Rp 150.000 + parkir Rp 2.000 = Rp 152.000, dibagi 4 orang = Rp 38.000/orang.</string>
+    <string name="dialog_oke">Siap, Paham!</string>
+    <string name="bendahara_phone" translatable="false">081234567890</string>
+    <string name="toast_no_dialer">Aplikasi telepon nggak ditemukan di HP ini.</string>
+
+    <!-- Daftar riwayat -->
+    <string name="label_riwayat">Riwayat Tagihan</string>
+    <string name="riwayat_kosong">Belum ada riwayat patungan.\nTap tombol + buat mulai hitung!</string>
+    <string name="item_bill_meta">%1$s · %2$d orang</string>
+    <string name="item_bill_total">Total %1$s</string>
+    <string name="item_bill_per_orang">%1$s/orang</string>
+    <string name="btn_hapus_desc">Hapus riwayat ini</string>
+    <string name="dialog_hapus_title">Hapus Riwayat?</string>
+    <string name="dialog_hapus_message">Riwayat patungan \"%1$s\" bakal dihapus permanen. Yakin, Cuy?</string>
+    <string name="dialog_hapus_ya">Hapus</string>
+    <string name="dialog_batal">Batal</string>
+    <string name="toast_terhapus">Riwayat \"%1$s\" dihapus</string>
+
+    <!-- Data dummy -->
+    <string name="dummy_bill_1">Kopi Kenangan Bintaro Sektor 7</string>
+    <string name="dummy_bill_1_date">Sabtu, 28 Nov 2026</string>
+    <string name="dummy_bill_2">Sushihiro</string>
+    <string name="dummy_bill_2_date">Selasa, 1 Des 2026</string>
+    <string name="dummy_bank_1" translatable="false">BCA</string>
+    <string name="dummy_rekening_1" translatable="false">1234567890</string>
+    <string name="dummy_bank_2" translatable="false">Mandiri</string>
+    <string name="dummy_rekening_2" translatable="false">1300012345678</string>
+
+    <!-- SplitBillFormActivity -->
+    <string name="title_form">Hitung Patungan Baru</string>
+    <string name="label_nama_acara">Nama Acara / Tempat Nongkrong</string>
+    <string name="hint_nama_acara">Contoh: Warteg Bahari Party</string>
+    <string name="label_subtotal">Total Subtotal Bill (Rp)</string>
+    <string name="hint_subtotal">Contoh: 150000</string>
+    <string name="default_subtotal" translatable="false">150000</string>
+    <string name="label_parkir">Biaya Parkir (Rp)</string>
+    <string name="hint_parkir">Isi 0 kalau nggak ada parkir</string>
+    <string name="default_parkir" translatable="false">2000</string>
+    <string name="label_jumlah_orang">Jumlah Orang yang Patungan</string>
+    <string name="hint_jumlah_custom">Ketik jumlah orang, misal 8</string>
+    <string-array name="jumlah_orang_options">
+        <item>2 Orang</item>
+        <item>3 Orang</item>
+        <item>4 Orang</item>
+        <item>5 Orang</item>
+        <item>6 Orang</item>
+        <item>Custom...</item>
+    </string-array>
+    <string name="label_rekening_tujuan">Rekening Tujuan Transfer</string>
+    <string name="hint_bank">Nama bank, contoh: BCA</string>
+    <string name="hint_nomor_rekening">Nomor rekening, contoh: 1234567890</string>
+    <string name="switch_bulatkan">Bulatkan ke Ribuan Terdekat</string>
+    <string name="label_tanggal">Tanggal Nongkrong</string>
+    <string name="btn_pilih_tanggal_desc">Pilih tanggal nongkrong</string>
+    <string name="btn_hitung">Hitung Patungan</string>
+
+    <!-- Validasi -->
+    <string name="error_nama_kosong">Nama acaranya diisi dulu dong Cuy</string>
+    <string name="error_subtotal_kosong">Subtotal bill belum diisi</string>
+    <string name="error_subtotal_invalid">Subtotal harus angka lebih dari 0</string>
+    <string name="error_parkir_invalid">Biaya parkir harus berupa angka</string>
+    <string name="error_custom_kosong">Jumlah orang custom belum diisi</string>
+    <string name="error_custom_invalid">Jumlah orang minimal 1</string>
+    <string name="error_bank_kosong">Nama bank belum diisi</string>
+    <string name="error_rekening_kosong">Nomor rekening belum diisi</string>
+    <string name="toast_cek_input">Ada isian yang belum bener, cek lagi ya</string>
+
+    <!-- BillResultActivity -->
+    <string name="title_result">Rincian Patungan</string>
+    <string name="label_ringkasan">Ringkasan Tagihan</string>
+    <string name="label_nama">Nama Acara</string>
+    <string name="label_tanggal_short">Tanggal</string>
+    <string name="label_subtotal_short">Subtotal</string>
+    <string name="label_parkir_short">Biaya Parkir</string>
+    <string name="label_jumlah_short">Jumlah Orang</string>
+    <string name="label_total_akhir">Total Akhir</string>
+    <string name="label_per_orang">Bayar Per Orang</string>
+    <string name="jumlah_orang_value">%1$d orang</string>
+    <string name="note_dibulatkan">Sudah dibulatkan ke atas ke ribuan terdekat</string>
+    <string name="note_tidak_dibulatkan">Tanpa pembulatan</string>
+    <string name="label_rekening">Info Rekening Transfer</string>
+    <string name="btn_tagih_wa">Tagih ke Grup WA</string>
+    <string name="btn_selesai">Selesai &amp; Kembali</string>
+    <string name="chooser_tagih">Kirim tagihan lewat…</string>
+    <string name="share_subject">Tagihan Patungan %1$s</string>
+    <string name="share_message">*TAGIHAN PATUNGAN – %1$s* 🧾\nTanggal: %2$s\n\nSubtotal: %3$s\nBiaya parkir: %4$s\nTotal akhir: %5$s\nDibagi: %6$d orang\n\n*Per orang: %7$s*\nTransfer ke: %8$s\n\nYuk buruan setor ya, Cuy! Makasih 🙏</string>
+    <string name="toast_tersimpan">Patungan \"%1$s\" disimpan ke riwayat</string>
+</resources>

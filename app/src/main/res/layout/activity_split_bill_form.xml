@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              xmlns:app="http://schemas.android.com/apk/res-auto"
+              android:id="@+id/rootForm"
+              android:layout_width="match_parent"
+              android:layout_height="match_parent"
+              android:orientation="vertical">
+
+    <LinearLayout
+            android:id="@+id/appBarForm"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="?attr/colorPrimary"
+            android:elevation="@dimen/space_xs"
+            android:orientation="vertical">
+
+        <com.google.android.material.appbar.MaterialToolbar
+                android:id="@+id/toolbarForm"
+                android:layout_width="match_parent"
+                android:layout_height="?attr/actionBarSize"
+                android:theme="@style/ThemeOverlay.MaterialComponents.Dark.ActionBar"
+                app:title="@string/title_form"/>
+    </LinearLayout>
+
+    <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:fillViewport="true">
+
+        <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/space_l">
+
+            <!-- Nama acara -->
+            <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/label_nama_acara"
+                    android:textAppearance="@style/TextAppearance.SplitBillCuy.Section"/>
+
+            <EditText
+                    android:id="@+id/etNamaAcara"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/hint_nama_acara"
+                    android:importantForAutofill="no"
+                    android:inputType="textCapWords"
+                    android:maxLength="60"
+                    android:maxLines="1"/>
+
+            <!-- Subtotal -->
+            <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_l"
+                    android:text="@string/label_subtotal"
+                    android:textAppearance="@style/TextAppearance.SplitBillCuy.Section"/>
+
+            <EditText
+                    android:id="@+id/etSubtotal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/hint_subtotal"
+                    android:importantForAutofill="no"
+                    android:inputType="number"
+                    android:maxLength="12"
+                    android:text="@string/default_subtotal"/>
+
+            <!-- Biaya parkir (custom, default 2000) -->
+            <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_l"
+                    android:text="@string/label_parkir"
+                    android:textAppearance="@style/TextAppearance.SplitBillCuy.Section"/>
+
+            <EditText
+                    android:id="@+id/etParkir"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/hint_parkir"
+                    android:importantForAutofill="no"
+                    android:inputType="number"
+                    android:maxLength="9"
+                    android:text="@string/default_parkir"/>
+
+            <!-- Jumlah orang -->
+            <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_l"
+                    android:text="@string/label_jumlah_orang"
+                    android:textAppearance="@style/TextAppearance.SplitBillCuy.Section"/>
+
+            <Spinner
+                    android:id="@+id/spinnerJumlahOrang"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_xs"
+                    android:minHeight="48dp"/>
+
+            <EditText
+                    android:id="@+id/etJumlahCustom"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/hint_jumlah_custom"
+                    android:importantForAutofill="no"
+                    android:inputType="number"
+                    android:maxLength="4"
+                    android:visibility="gone"/>
+
+            <!-- Rekening tujuan transfer -->
+            <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_l"
+                    android:text="@string/label_rekening_tujuan"
+                    android:textAppearance="@style/TextAppearance.SplitBillCuy.Section"/>
+
+            <EditText
+                    android:id="@+id/etBank"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/hint_bank"
+                    android:importantForAutofill="no"
+                    android:inputType="textCapCharacters"
+                    android:maxLength="30"
+                    android:maxLines="1"/>
+
+            <EditText
+                    android:id="@+id/etNomorRekening"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/hint_nomor_rekening"
+                    android:importantForAutofill="no"
+                    android:inputType="number"
+                    android:maxLength="20"/>
+
+            <!-- Pembulatan -->
+            <androidx.appcompat.widget.SwitchCompat
+                    android:id="@+id/switchBulatkan"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_l"
+                    android:checked="true"
+                    android:minHeight="48dp"
+                    android:text="@string/switch_bulatkan"
+                    android:textSize="@dimen/text_label"/>
+
+            <!-- Tanggal nongkrong -->
+            <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_l"
+                    android:text="@string/label_tanggal"
+                    android:textAppearance="@style/TextAppearance.SplitBillCuy.Section"/>
+
+            <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnTanggal"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/button_height"
+                    android:layout_marginTop="@dimen/space_xs"
+                    android:contentDescription="@string/btn_pilih_tanggal_desc"
+                    android:gravity="start|center_vertical"
+                    app:icon="@drawable/ic_calendar"/>
+
+            <!-- Tombol hitung -->
+            <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnHitung"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/button_height"
+                    android:layout_marginTop="@dimen/space_xl"
+                    android:text="@string/btn_hitung"
+                    android:textSize="@dimen/text_label"/>
+
+        </LinearLayout>
+    </ScrollView>
+
+</LinearLayout>

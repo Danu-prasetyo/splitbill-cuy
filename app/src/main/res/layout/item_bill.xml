@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+                                                   xmlns:app="http://schemas.android.com/apk/res-auto"
+                                                   android:layout_width="match_parent"
+                                                   android:layout_height="wrap_content"
+                                                   android:layout_marginTop="@dimen/space_xs"
+                                                   android:layout_marginBottom="@dimen/space_xs"
+                                                   android:clickable="true"
+                                                   android:focusable="true"
+                                                   app:cardCornerRadius="@dimen/card_radius"
+                                                   app:cardElevation="@dimen/card_elevation">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="@dimen/space_l"
+            android:paddingTop="@dimen/space_m"
+            android:paddingEnd="@dimen/space_xs"
+            android:paddingBottom="@dimen/space_l">
+
+        <TextView
+                android:id="@+id/tvBillNama"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_xs"
+                android:textSize="@dimen/text_title"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toStartOf="@id/btnHapus"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"/>
+
+        <ImageButton
+                android:id="@+id/btnHapus"
+                android:layout_width="@dimen/icon_button_size"
+                android:layout_height="@dimen/icon_button_size"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/btn_hapus_desc"
+                android:src="@drawable/ic_delete"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"/>
+
+        <TextView
+                android:id="@+id/tvBillMeta"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_xs"
+                android:textColor="@color/text_muted"
+                android:textSize="@dimen/text_caption"
+                app:layout_constraintEnd_toStartOf="@id/btnHapus"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvBillNama"/>
+
+        <TextView
+                android:id="@+id/tvBillTotal"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_s"
+                android:layout_marginEnd="@dimen/space_s"
+                android:textSize="@dimen/text_body"
+                app:layout_constraintEnd_toStartOf="@id/tvBillPerOrang"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvBillMeta"/>
+
+        <TextView
+                android:id="@+id/tvBillPerOrang"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/space_m"
+                android:textColor="@color/money_green"
+                android:textSize="@dimen/text_label"
+                android:textStyle="bold"
+                app:layout_constraintBaseline_toBaselineOf="@id/tvBillTotal"
+                app:layout_constraintEnd_toEndOf="parent"/>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</com.google.android.material.card.MaterialCardView>

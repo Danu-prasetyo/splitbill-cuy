@@ -1,0 +1,13 @@
+<resources>
+    <!-- Base application theme. Toolbar dipasang manual di layout (MaterialToolbar). -->
+    <style name="Theme.SplitBillCuy" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <!-- Primary brand color. -->
+        <item name="colorPrimary">@color/brand_primary</item>
+        <item name="colorPrimaryVariant">@color/brand_primary_dark</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <!-- Secondary brand color. -->
+        <item name="colorSecondary">@color/brand_secondary</item>
+        <item name="colorSecondaryVariant">@color/brand_secondary_dark</item>
+        <item name="colorOnSecondary">@color/black</item>
+    </style>
+</resources>

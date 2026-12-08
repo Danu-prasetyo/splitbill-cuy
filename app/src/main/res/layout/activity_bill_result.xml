@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+              xmlns:app="http://schemas.android.com/apk/res-auto"
+              android:id="@+id/rootResult"
+              android:layout_width="match_parent"
+              android:layout_height="match_parent"
+              android:orientation="vertical">
+
+    <LinearLayout
+            android:id="@+id/appBarResult"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="?attr/colorPrimary"
+            android:elevation="@dimen/space_xs"
+            android:orientation="vertical">
+
+        <com.google.android.material.appbar.MaterialToolbar
+                android:id="@+id/toolbarResult"
+                android:layout_width="match_parent"
+                android:layout_height="?attr/actionBarSize"
+                android:theme="@style/ThemeOverlay.MaterialComponents.Dark.ActionBar"
+                app:title="@string/title_result"/>
+    </LinearLayout>
+
+    <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:fillViewport="true">
+
+        <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/space_l">
+
+            <!-- Kartu ringkasan -->
+            <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:cardCornerRadius="@dimen/card_radius"
+                    app:cardElevation="@dimen/card_elevation">
+
+                <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:divider="@drawable/divider_line"
+                        android:orientation="vertical"
+                        android:padding="@dimen/space_l"
+                        android:showDividers="middle">
+
+                    <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:paddingBottom="@dimen/space_s"
+                            android:text="@string/label_ringkasan"
+                            android:textAppearance="@style/TextAppearance.SplitBillCuy.Section"/>
+
+                    <LinearLayout style="@style/SummaryRow">
+                        <TextView
+                                style="@style/SummaryLabel"
+                                android:text="@string/label_nama"/>
+                        <TextView
+                                android:id="@+id/tvNamaAcara"
+                                style="@style/SummaryValue"/>
+                    </LinearLayout>
+
+                    <LinearLayout style="@style/SummaryRow">
+                        <TextView
+                                style="@style/SummaryLabel"
+                                android:text="@string/label_tanggal_short"/>
+                        <TextView
+                                android:id="@+id/tvTanggal"
+                                style="@style/SummaryValue"/>
+                    </LinearLayout>
+
+                    <LinearLayout style="@style/SummaryRow">
+                        <TextView
+                                style="@style/SummaryLabel"
+                                android:text="@string/label_subtotal_short"/>
+                        <TextView
+                                android:id="@+id/tvSubtotal"
+                                style="@style/SummaryValue"/>
+                    </LinearLayout>
+
+                    <LinearLayout style="@style/SummaryRow">
+                        <TextView
+                                style="@style/SummaryLabel"
+                                android:text="@string/label_parkir_short"/>
+                        <TextView
+                                android:id="@+id/tvParkir"
+                                style="@style/SummaryValue"/>
+                    </LinearLayout>
+
+                    <LinearLayout style="@style/SummaryRow">
+                        <TextView
+                                style="@style/SummaryLabel"
+                                android:text="@string/label_jumlah_short"/>
+                        <TextView
+                                android:id="@+id/tvJumlahOrang"
+                                style="@style/SummaryValue"/>
+                    </LinearLayout>
+
+                    <LinearLayout style="@style/SummaryRow">
+                        <TextView
+                                style="@style/SummaryLabel"
+                                android:layout_gravity="center_vertical"
+                                android:text="@string/label_total_akhir"/>
+                        <TextView
+                                android:id="@+id/tvTotalAkhir"
+                                style="@style/SummaryValue"
+                                android:textSize="@dimen/text_total"/>
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Sorotan nominal per orang -->
+            <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_l"
+                    android:background="@drawable/bg_highlight"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:padding="@dimen/space_l">
+
+                <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/label_per_orang"
+                        android:textColor="@color/white"
+                        android:textSize="@dimen/text_label"/>
+
+                <TextView
+                        android:id="@+id/tvPerOrang"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_xs"
+                        android:textColor="@color/white"
+                        android:textSize="@dimen/text_per_orang"
+                        android:textStyle="bold"/>
+
+                <TextView
+                        android:id="@+id/tvCatatanBulat"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_xs"
+                        android:textColor="@color/white_muted"
+                        android:textSize="@dimen/text_caption"/>
+            </LinearLayout>
+
+            <!-- Info rekening: diisi dari data bank + nomor rekening, bisa diedit sebelum ditagih.
+                 State disimpan manual via onSaveInstanceState/onRestoreInstanceState. -->
+            <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_xl"
+                    android:labelFor="@id/etRekening"
+                    android:text="@string/label_rekening"
+                    android:textAppearance="@style/TextAppearance.SplitBillCuy.Section"/>
+
+            <EditText
+                    android:id="@+id/etRekening"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:importantForAutofill="no"
+                    android:inputType="text"
+                    android:maxLength="80"
+                    android:saveEnabled="false"
+                    android:textSize="@dimen/text_body"/>
+
+            <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnTagihWa"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/button_height"
+                    android:layout_marginTop="@dimen/space_l"
+                    android:text="@string/btn_tagih_wa"
+                    android:textSize="@dimen/text_label"/>
+
+            <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnSelesai"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/button_height"
+                    android:layout_marginTop="@dimen/space_s"
+                    android:text="@string/btn_selesai"
+                    android:textSize="@dimen/text_label"/>
+
+        </LinearLayout>
+    </ScrollView>
+
+</LinearLayout>
